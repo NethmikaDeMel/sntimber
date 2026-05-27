@@ -1,26 +1,176 @@
-@import "tailwindcss";
+/* ============================================================
+   globals.css — S N Timber Stores.
+   CSS Variable-Based Brand System
+============================================================ */
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    /* ── Brand Colors ─────────────────────────────────── */
+    --brand-blue:       #1B4F8A;
+    --brand-blue-dark:  #133A68;
+    --brand-blue-light: #2563AB;
+    --brand-blue-glow:  rgba(27, 79, 138, 0.18);
+
+    /* ── Wood Palette ─────────────────────────────────── */
+    --wood-brown:  #6B3F1F;
+    --wood-dark:   #3E1F0A;
+    --wood-light:  #C8956B;
+    --wood-pale:   #E8C9A6;
+
+    /* ── Neutral / Surface ────────────────────────────── */
+    --cream:       #F5EFE6;
+    --cream-dark:  #E8D9C5;
+    --slate:       #4A5568;
+    --slate-light: #718096;
+    --white:       #FFFFFF;
+    --black:       #0D0D0D;
+
+    /* ── Shadcn UI Semantic Aliases ───────────────────── */
+    --background:   var(--cream);
+    --foreground:   var(--black);
+    --card:         var(--white);
+    --card-foreground: var(--black);
+    --primary:      var(--brand-blue);
+    --primary-foreground: var(--white);
+    --secondary:    var(--wood-brown);
+    --secondary-foreground: var(--white);
+    --muted:        var(--cream-dark);
+    --muted-foreground: var(--slate);
+    --accent:       var(--wood-light);
+    --accent-foreground: var(--black);
+    --border:       rgba(107, 63, 31, 0.12);
+    --ring:         var(--brand-blue);
+    --radius:       0.75rem;
+
+    /* ── Typography ───────────────────────────────────── */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-serif:   'Libre Baskerville', Georgia, serif;
+    --font-sans:    'DM Sans', system-ui, sans-serif;
+
+    /* ── Elevation ────────────────────────────────────── */
+    --shadow-card:  0 4px 32px rgba(0,0,0,0.10), 0 1px 4px rgba(0,0,0,0.06);
+    --shadow-hover: 0 16px 48px rgba(0,0,0,0.18), 0 4px 12px rgba(0,0,0,0.08);
+
+    /* ── Motion ───────────────────────────────────────── */
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --ease-out:    cubic-bezier(0.4, 0, 0.2, 1);
+    --duration:    350ms;
   }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--black);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream-dark); }
+  ::-webkit-scrollbar-thumb {
+    background: var(--wood-brown);
+    border-radius: 3px;
+  }
+
+  /* Anchor offset for sticky nav */
+  [id] { scroll-margin-top: 80px; }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  /* ── Pill Label ─────────────────────────────────────── */
+  .pill-label {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium
+           tracking-widest uppercase rounded-full px-3.5 py-1.5;
+    color: var(--brand-blue);
+    background: var(--brand-blue-glow);
+    border: 1px solid rgba(27, 79, 138, 0.20);
+  }
+  .pill-label::before {
+    content: '';
+    @apply w-1.5 h-1.5 rounded-full block;
+    background: var(--brand-blue);
+  }
+
+  /* Light variant (for dark backgrounds) */
+  .pill-label-light {
+    @apply inline-flex items-center gap-1.5 text-xs font-medium
+           tracking-widest uppercase rounded-full px-3.5 py-1.5;
+    color: var(--wood-light);
+    background: rgba(200, 149, 107, 0.15);
+    border: 1px solid rgba(200, 149, 107, 0.30);
+  }
+  .pill-label-light::before {
+    content: '';
+    @apply w-1.5 h-1.5 rounded-full block;
+    background: var(--wood-light);
+  }
+
+  /* ── Buttons ────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 text-white text-sm font-medium
+           rounded-full px-7 py-3.5 transition-all duration-300
+           hover:-translate-y-0.5;
+    background: var(--brand-blue);
+    letter-spacing: 0.03em;
+  }
+  .btn-primary:hover {
+    background: var(--brand-blue-dark);
+    box-shadow: 0 8px 24px rgba(27, 79, 138, 0.35);
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 text-sm font-medium
+           rounded-full px-7 py-3 transition-all duration-300
+           hover:-translate-y-0.5;
+    color: var(--brand-blue);
+    border: 2px solid var(--brand-blue);
+    background: transparent;
+    letter-spacing: 0.03em;
+  }
+  .btn-outline:hover {
+    background: var(--brand-blue);
+    color: var(--white);
+  }
+
+  /* ── Section Typography ─────────────────────────────── */
+  .section-title {
+    font-family: var(--font-display);
+    @apply text-4xl lg:text-5xl font-extrabold leading-tight tracking-tight;
+    color: var(--wood-dark);
+  }
+  .section-title span { color: var(--brand-blue); }
+
+  .section-sub {
+    font-family: var(--font-serif);
+    @apply text-base leading-relaxed;
+    color: var(--slate);
+    max-width: 560px;
+  }
+
+  /* ── Glassmorphism ──────────────────────────────────── */
+  .glass {
+    background: rgba(245, 239, 230, 0.85);
+    backdrop-filter: blur(20px) saturate(1.4);
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    border-bottom: 1px solid rgba(107, 63, 31, 0.12);
+  }
+
+  /* ── Reveal Animation ───────────────────────────────── */
+  .reveal {
+    @apply opacity-0 translate-y-7;
+    transition: opacity 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  .reveal.in-view {
+    @apply opacity-100 translate-y-0;
+  }
 }
